@@ -103,3 +103,29 @@ describe('TodoList (backend down)', () => {
     expect(alert?.querySelector('button')?.textContent?.trim()).toBe('Retry');
   });
 });
+
+describe('TodoList (directive and pipe)', () => {
+  it('gives a red border to a todo due in less than 2 days and a shadow on hover', async () => {
+    await TestBed.configureTestingModule({
+      imports: [TodoList],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(TodoList);
+    fixture.detectChanges();
+    const soon = new Date(Date.now() + 24 * 60 * 60 * 1000);
+    TestBed.inject(HttpTestingController)
+      .expectOne('/api/todos')
+      .flush([
+        { id: 1, name: 'soon', description: '', creation_date: new Date(), end_date: soon, done: false },
+        { id: 2, name: 'later', description: '', creation_date: new Date(), end_date: new Date('2099-01-01'), done: false },
+      ]);
+    await fixture.whenStable();
+
+    const rows = (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('.todo-row');
+    expect(rows[0].classList).toContain('due-soon');
+    expect(rows[1].classList).not.toContain('due-soon');
+
+    rows[1].dispatchEvent(new MouseEvent('mouseenter'));
+    expect(rows[1].style.boxShadow).toContain('5px 5px 10px 2px');
+  });
+});

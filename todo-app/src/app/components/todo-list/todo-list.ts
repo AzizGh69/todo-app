@@ -4,12 +4,14 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faCheck, faList, faPenToSquare, faTrash, faX } from '@fortawesome/free-solid-svg-icons';
 import { Todo } from '../../models/todo';
 import { TodoService } from '../../services/todo.service';
+import { TodoDirective } from '../../directives/todo';
+import { TodoPipe } from '../../pipes/todo-pipe';
 import { TodoDetail } from '../todo-detail/todo-detail';
 import { TodoTemplateDrivenForm } from '../todo-template-driven-form/todo-template-driven-form';
 import { UpdateTodo } from '../update-todo/update-todo';
 
 @Component({
-  imports: [FontAwesomeModule, TodoDetail, TodoTemplateDrivenForm, UpdateTodo],
+  imports: [FontAwesomeModule, TodoDirective, TodoPipe, TodoDetail, TodoTemplateDrivenForm, UpdateTodo],
   selector: 'app-todo-list',
   styleUrl: './todo-list.css',
   templateUrl: './todo-list.html',
