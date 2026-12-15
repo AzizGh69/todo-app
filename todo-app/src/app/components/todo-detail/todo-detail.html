@@ -1,1 +1,36 @@
-<p>todo-detail works!</p>
+<div class="todo-modal-backdrop" (click)="closed.emit()">
+  <section
+    class="todo-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="todo-detail-title"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="todo-modal-header">
+      <h2 id="todo-detail-title">Task details</h2>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+    </div>
+
+    <p class="status">
+      <span class="name">{{ todo().name }}</span>
+      <strong>Done</strong>
+      <button
+        type="button"
+        class="done-toggle"
+        [disabled]="saving()"
+        [attr.aria-pressed]="todo().done"
+        [attr.aria-label]="todo().done ? 'Mark as not done' : 'Mark as done'"
+        [title]="todo().done ? 'Mark as not done' : 'Mark as done'"
+        (click)="toggleDone()"
+      >
+        <fa-icon [icon]="faCheck" [class.text-success]="todo().done" [class.text-danger]="!todo().done" />
+      </button>
+    </p>
+    <p class="date">{{ todo().end_date | date: 'fullDate' }}</p>
+    <p class="description">{{ todo().description }}</p>
+
+    @if (error()) {
+      <p class="text-danger small mb-0" role="alert">{{ error() }}</p>
+    }
+  </section>
+</div>

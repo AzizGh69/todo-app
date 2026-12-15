@@ -1,0 +1,27 @@
+p {
+  margin-bottom: 0.4rem;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.done-toggle {
+  border: none;
+  background: none;
+  padding: 0 0.25rem;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.done-toggle:disabled {
+  opacity: 0.6;
+}
+
+.date,
+.description {
+  font-size: 0.9rem;
+  color: #444;
+}
