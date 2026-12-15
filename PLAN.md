@@ -63,8 +63,8 @@ State: signals in services (`AuthorizationService.isLoggedIn`, todo list in Todo
 | # | Branch | Work | Status |
 |---|---|---|---|
 | M0 | `main` | Repo, .gitignore, PLAN.md (scope) | ✅ done |
-| M0.5 | `chore/mongodb` | Install MongoDB Community + Compass, create `tododb` / `todos`, README setup notes | ⏳ |
-| M1 | `feat/backend-setup` | `npm init -y`, dependencies, `server.js` (cors, body-parser, port 3000), nodemon, `db/db.js` | ⏳ |
+| M0.5 | `chore/mongodb` | Install MongoDB Community + Compass, create `tododb` / `todos`, README setup notes | ✅ done: MongoDB 9.0.9 ZIP on D:, `tododb.todos` created |
+| M1 | `feat/backend-setup` | `npm init -y`, dependencies, `server.js` (cors, body-parser, port 3000), nodemon, `db/db.js` | ✅ done |
 | M2 | `feat/backend-model` | Todo schema + mongoose-sequence, User schema, seed script (todos.json + user) | ⏳ |
 | M3 | `feat/backend-api` | Controller routes + login + token middleware, 400/404 handling | ⏳ |
 | M3.5 | `chore/api-postman` | Postman collection (login → token variable → CRUD) exported | ⏳ |
