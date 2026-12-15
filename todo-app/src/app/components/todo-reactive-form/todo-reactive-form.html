@@ -1,1 +1,50 @@
-<p>todo-reactive-form works!</p>
+<section class="login-box">
+  @if (isLoggedIn()) {
+    <p class="signed-in" role="status">You are signed in as <strong>{{ userLogin() }}</strong>.</p>
+  }
+
+  <form class="todo-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="row mb-2">
+      <label for="login" class="col-3 col-form-label">Login</label>
+      <div class="col-9">
+        <input
+          id="login"
+          type="email"
+          class="form-control form-control-sm"
+          formControlName="login"
+          placeholder="user@gmail.com"
+          autocomplete="username"
+        />
+        @if (loginForm.controls.login.touched && loginForm.controls.login.invalid) {
+          <div class="form-error">
+            {{ loginForm.controls.login.hasError('required') ? 'The login is required.' : 'Enter a valid e-mail.' }}
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <label for="password" class="col-3 col-form-label">Password</label>
+      <div class="col-9">
+        <input
+          id="password"
+          type="password"
+          class="form-control form-control-sm"
+          formControlName="password"
+          autocomplete="current-password"
+        />
+        @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+          <div class="form-error">The password is required.</div>
+        }
+      </div>
+    </div>
+
+    @if (error()) {
+      <p class="form-error text-center" role="alert">{{ error() }}</p>
+    }
+
+    <div class="text-center">
+      <button type="submit" class="btn btn-dark btn-sm px-4" [disabled]="sending()">Login</button>
+    </div>
+  </form>
+</section>
