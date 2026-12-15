@@ -1,1 +1,52 @@
-<p>todo-list works!</p>
+@if (loading()) {
+  <p class="text-muted">Loading…</p>
+} @else {
+  @if (error()) {
+    <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+      <span>{{ error() }}</span>
+      <button type="button" class="btn btn-sm btn-outline-danger" (click)="loadTodos()">Retry</button>
+    </div>
+  }
+
+  <ul class="todo-list">
+    @for (todo of todos(); track todo.id) {
+      <li class="todo-row">
+        <span class="todo-title">
+          @if (todo.done) {
+            <fa-icon class="status text-success" [icon]="faCheck" title="Done" />
+          } @else {
+            <fa-icon class="status text-danger" [icon]="faX" title="Not done" />
+          }
+          {{ todo.name }}
+        </span>
+        <span class="actions">
+          <button type="button" class="icon-btn" [attr.aria-label]="'Details of ' + todo.name" title="Details" (click)="showDetail(todo)">
+            <fa-icon [icon]="faList" />
+          </button>
+          <button type="button" class="icon-btn" [attr.aria-label]="'Update ' + todo.name" title="Update" (click)="showUpdate(todo)">
+            <fa-icon [icon]="faPenToSquare" />
+          </button>
+          <button type="button" class="icon-btn" [attr.aria-label]="'Delete ' + todo.name" title="Delete" (click)="deleteTodo(todo)">
+            <fa-icon [icon]="faTrash" />
+          </button>
+        </span>
+      </li>
+    } @empty {
+      @if (!error()) {
+        <li class="empty">No tasks yet. Click <strong>New</strong> to add one.</li>
+      }
+    }
+  </ul>
+}
+
+@if (selectedTodo(); as todo) {
+  <app-todo-detail [todo]="todo" (todoChange)="onTodoSaved($event)" (closed)="selectedTodo.set(null)" />
+}
+
+@if (editedTodo(); as todo) {
+  <app-update-todo [todo]="todo" (updated)="onUpdated($event)" (closed)="editedTodo.set(null)" />
+}
+
+@if (openNew()) {
+  <app-todo-template-driven-form (added)="onAdded($event)" (closed)="closeNew()" />
+}
