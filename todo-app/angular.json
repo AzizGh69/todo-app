@@ -62,7 +62,10 @@
               "buildTarget": "todo-app:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "proxyConfig": "src/proxy.config.json"
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test"
