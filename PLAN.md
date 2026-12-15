@@ -65,18 +65,18 @@ State: signals in services (`AuthorizationService.isLoggedIn`, todo list in Todo
 | M0 | `main` | Repo, .gitignore, PLAN.md (scope) | ✅ done |
 | M0.5 | `chore/mongodb` | Install MongoDB Community + Compass, create `tododb` / `todos`, README setup notes | ✅ done: MongoDB 9.0.9 ZIP on D:, `tododb.todos` created |
 | M1 | `feat/backend-setup` | `npm init -y`, dependencies, `server.js` (cors, body-parser, port 3000), nodemon, `db/db.js` | ✅ done |
-| M2 | `feat/backend-model` | Todo schema + mongoose-sequence, User schema, seed script (todos.json + user) | ⏳ |
-| M3 | `feat/backend-api` | Controller routes + login + token middleware, 400/404 handling | ⏳ |
-| M3.5 | `chore/api-postman` | Postman collection (login → token variable → CRUD) exported | ⏳ |
-| M4 | `feat/front-setup` | `ng new todo-app`, Bootstrap, Font Awesome, proxy, generate all R7 files, interfaces | ⏳ |
-| M5 | `feat/todo-service` | TodoService (5 methods) + tests | ⏳ |
-| M6 | `feat/head-bar-routing` | Figure 1 + routes | ⏳ |
-| M7 | `feat/todo-list` | Figure 2, delete, showDetail | ⏳ |
-| M8 | `feat/todo-detail` | Figure 3, toggle done | ⏳ |
-| M9 | `feat/todo-forms` | Figure 4 add modal + Figure 5 update modal | ⏳ |
-| M10 | `feat/auth` | AuthorizationService, Figure 7 reactive form, interceptor, guard, Sign in / Sign out | ⏳ |
-| M11 | `feat/directive-pipe` | hover shadow directive, deadline pipe | ⏳ |
-| M12 | `chore/polish` | loading/error states, README (French, requirement map, run steps), `ng build`, tag `v1.0.0`, push to GitHub | ⏳ |
+| M2 | `feat/backend-model` | Todo schema + mongoose-sequence, User schema, seed script (todos.json + user) | ✅ done |
+| M3 | `feat/backend-api` | Controller routes + login + token middleware, 400/404 handling | ✅ done |
+| M3.5 | `chore/api-postman` | Postman collection (login → token variable → CRUD) exported | ✅ done |
+| M4 | `feat/front-setup` | `ng new todo-app`, Bootstrap, Font Awesome, proxy, generate all R7 files, interfaces | ✅ done |
+| M5 | `feat/todo-service` | TodoService (5 methods) + tests | ✅ done |
+| M6 | `feat/head-bar-routing` | Figure 1 + routes | ✅ done |
+| M7 | `feat/todo-list` | Figure 2, delete, showDetail | ✅ done (built after M8/M9 so each commit compiles) |
+| M8 | `feat/todo-detail` | Figure 3, toggle done | ✅ done |
+| M9 | `feat/todo-forms` | Figure 4 add modal + Figure 5 update modal | ✅ done |
+| M10 | `feat/auth` | AuthorizationService, Figure 7 reactive form, interceptor, guard, Sign in / Sign out | ✅ done |
+| M11 | `feat/directive-pipe` | hover shadow directive, deadline pipe | ✅ done |
+| M12 | `chore/polish` | loading/error states, README (French, requirement map, run steps), `ng build`, tag `v1.0.0`, push to GitHub | ✅ done (push to GitHub waits for OK) |
 
 Commits: conventional (`feat(api): add GET /api/todos/:id`), small and per step.
 
@@ -91,6 +91,9 @@ Commits: conventional (`feat(api): add GET /api/todos/:id`), small and per step.
 - "New" loads the template-driven form, which is also a child of todo-list → route `todos/new` shows the list with the modal open.
 - A pipe cannot set a style by itself → the pipe returns whether the todo is due soon, the template binds the red border class.
 - Seed dates (Nov–Dec 2026) are mostly past → overdue todos count as "due soon"; one future todo added to the seed to show the difference.
+- `@import "node_modules/bootstrap/..."` fails with the current Angular builder → `@import "bootstrap/dist/css/bootstrap.css"`.
+- `mongoose-sequence` 6.0.1 (latest) uses the `next()` hook callback removed in Mongoose 9 → Mongoose 8 pinned.
+- The pipe also skips todos already done (a red border on a finished task makes no sense).
 - Plain-text passwords and fixed tokens follow the subject; noted as a limitation in the README.
 
 ## Verification
