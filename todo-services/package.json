@@ -1,10 +1,11 @@
 {
   "name": "todo-services",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "REST API for the TP-4 todo app (Express + MongoDB)",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "nodemon server.js",
+    "serve": "node server.js"
   },
   "keywords": [],
   "author": "",
