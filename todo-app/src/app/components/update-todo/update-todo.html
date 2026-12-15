@@ -1,1 +1,76 @@
-<p>update-todo works!</p>
+<div class="todo-modal-backdrop" (click)="closed.emit()">
+  <section
+    class="todo-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="update-task-title"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="todo-modal-header">
+      <h2 id="update-task-title">Update task</h2>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+    </div>
+
+    <form class="todo-form" #todoForm="ngForm" (ngSubmit)="updateTodo(todoForm)" novalidate>
+      <div class="row mb-2">
+        <label for="update-name" class="col-3 col-form-label">Title</label>
+        <div class="col-9">
+          <input
+            id="update-name"
+            name="name"
+            class="form-control form-control-sm"
+            placeholder="Your task title"
+            required
+            [(ngModel)]="name"
+            #nameModel="ngModel"
+          />
+          @if (nameModel.invalid && nameModel.touched) {
+            <div class="form-error">The title is required.</div>
+          }
+        </div>
+      </div>
+
+      <div class="row mb-2">
+        <label for="update-date" class="col-3 col-form-label">Date</label>
+        <div class="col-9">
+          <input
+            id="update-date"
+            name="endDate"
+            type="date"
+            class="form-control form-control-sm"
+            required
+            [(ngModel)]="endDate"
+            #dateModel="ngModel"
+          />
+          @if (dateModel.invalid && dateModel.touched) {
+            <div class="form-error">The date is required.</div>
+          }
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label for="update-description" class="col-3 col-form-label">Description</label>
+        <div class="col-9">
+          <textarea
+            id="update-description"
+            name="description"
+            rows="3"
+            class="form-control form-control-sm"
+            placeholder="Your task description"
+            [(ngModel)]="description"
+          ></textarea>
+        </div>
+      </div>
+
+      @if (error()) {
+        <p class="form-error" role="alert">{{ error() }}</p>
+      }
+
+      <div class="row">
+        <div class="col-9 offset-3">
+          <button type="submit" class="btn btn-dark btn-sm w-100" [disabled]="saving()">Update</button>
+        </div>
+      </div>
+    </form>
+  </section>
+</div>
