@@ -10,7 +10,7 @@
 
   <ul class="todo-list">
     @for (todo of todos(); track todo.id) {
-      <li class="todo-row">
+      <li class="todo-row" appTodo [class.due-soon]="todo | todo">
         <span class="todo-title">
           @if (todo.done) {
             <fa-icon class="status text-success" [icon]="faCheck" title="Done" />

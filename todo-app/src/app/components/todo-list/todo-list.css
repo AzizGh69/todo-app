@@ -52,3 +52,8 @@
   color: #666;
   padding: 1rem 0;
 }
+
+/* todo pipe: end date in less than 2 days */
+.todo-row.due-soon {
+  border-color: #dc3545;
+}
