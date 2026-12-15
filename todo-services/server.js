@@ -3,6 +3,9 @@ const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
 
+// Database connection (tododb)
+const db = require('./db/db');
+
 const PORT = process.env.PORT || 3000;
 
 // Express application
@@ -15,7 +18,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 
 // Health check
 app.get('/api', (req, res) => {
-  res.json({ status: 'ok' });
+  res.json({ status: 'ok', database: db.readyState === 1 ? 'connected' : 'disconnected' });
 });
 
 // Node.js server
