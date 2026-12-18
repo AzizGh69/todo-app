@@ -50,7 +50,7 @@ npm start
 
 L'application est sur http://localhost:4200
 
-Compte de test : `mail@gmail.com` / `bingo`
+Compte de test : `mail@gmail.com` / `bingo` (l'utilisateur d'exemple de l'énoncé), ou le bouton **Visit as guest** pour entrer sans mot de passe
 
 ### Tests
 
@@ -64,6 +64,7 @@ npm test
 | Méthode | Route | Rôle |
 |---|---|---|
 | POST | `/api/login` | connexion `{ login, password }` → `{ id, login, token }` (401 si incorrect) |
+| POST | `/api/login/guest` | connexion invité (compte `guest@todo.app` créé par le seed) |
 | GET | `/api/todos` | liste des tâches |
 | GET | `/api/todos/:id` | une tâche (404 si elle n'existe pas) |
 | POST | `/api/todos` | ajout d'une tâche (l'id est auto-incrémenté) |
@@ -91,4 +92,5 @@ Les requêtes de test de l'API sont dans `postman/todo-services.postman_collecti
 - Bootstrap est importé avec `@import "bootstrap/dist/css/bootstrap.css"` (le chemin `node_modules/...` n'est pas accepté par le build actuel d'Angular).
 - `mongoose-sequence` ne fonctionne pas encore avec Mongoose 9 : Mongoose 8 est utilisé.
 - Le pipe `todo` ne met pas de contour rouge sur une tâche déjà faite.
+- Ajout (hors énoncé) : bouton « Visit as guest » pour un accès rapide avec un compte invité.
 - Les mots de passe sont stockés en clair, comme dans l'énoncé (à ne pas faire en production).
