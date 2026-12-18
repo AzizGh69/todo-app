@@ -15,6 +15,15 @@ TP 4 Angular : application full stack MEAN (MongoDB, Express.js, Angular, Node.j
 - Directive `appTodo` : ombre sur une tâche au passage de la souris
 - Pipe `todo` : contour rouge pour les tâches dont l'échéance est à moins de 2 jours
 
+## Design
+
+- Style inspiré des comics (contours noirs épais, trames de points, police Bangers), aux couleurs rose, blanc et beige
+- Logo au centre ; sur téléphone, barre en bas avec **Todos**, un gros bouton **+** (nouvelle tâche) et le son ; sur PC, la même barre devient un dock centré en bas
+- Icône de profil en haut à droite : menu avec **Sign in** ou **Sign out**
+- Le rond ✓ / ✗ devant chaque tâche est cliquable pour la cocher ou la décocher
+- Étiquette **Due soon** (échéance dans moins de 2 jours) ou **Late!** (échéance passée)
+- Sons discrets : petit clic sur les boutons et léger souffle au survol d'une tâche (bouton pour couper le son)
+
 ## Lancer le projet
 
 Il faut Node.js et MongoDB Community (le serveur doit tourner sur `mongodb://127.0.0.1:27017`).

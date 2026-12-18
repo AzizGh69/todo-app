@@ -1,33 +1,93 @@
 @import "bootstrap/dist/css/bootstrap.css";
 
+/* ===== Theme: pink, white and beige, drawn like a comic book ===== */
 :root {
   --todo-pink: #d6246e;
+  --todo-pink-dark: #a8124f;
+  --todo-pink-soft: #f9d3e3;
   --todo-row: #fbe9d7;
   --todo-modal: #d9c3c3;
+  --ink: #1a1a1a;
+  --paper: #ffffff;
+  --comic-font: 'Bangers', 'Impact', sans-serif;
+  --body-font: 'Comic Neue', 'Comic Sans MS', 'Segoe UI', sans-serif;
+  --ink-border: 3px solid var(--ink);
+  --pop-shadow: 5px 5px 0 var(--ink);
 }
 
 body {
-  background: #fff;
+  font-family: var(--body-font);
+  font-weight: 700;
+  color: var(--ink);
+  /* halftone dots, like printed comics */
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(214, 36, 110, 0.16) 1.3px, transparent 1.7px);
+  background-size: 14px 14px;
+  min-height: 100vh;
 }
 
-/* Pink labels and borders of the forms (Figures 4, 5 and 7) */
+h1,
+h2,
+h3,
+.comic-title {
+  font-family: var(--comic-font);
+  letter-spacing: 0.04em;
+  font-weight: 400;
+}
+
+/* Comic buttons: still Bootstrap .btn, with ink outline and a pop shadow */
+.btn-dark {
+  font-family: var(--comic-font);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--todo-pink);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.btn-dark:hover,
+.btn-dark:focus-visible {
+  background: #000;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--todo-pink);
+}
+
+.btn-dark:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--todo-pink);
+}
+
+/* ===== Forms (New task, Update task, Sign in) ===== */
 .todo-form .form-label,
 .todo-form .col-form-label {
+  font-family: var(--comic-font);
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
   color: var(--todo-pink);
-  font-weight: 600;
-  font-size: 0.85rem;
+  -webkit-text-stroke: 0.4px var(--ink);
 }
 
 .todo-form .form-control {
-  border-color: var(--todo-pink);
+  font-family: var(--body-font);
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  border-radius: 0.5rem;
+  background: var(--paper);
 }
 
 .todo-form .form-control:focus {
   border-color: var(--todo-pink);
-  box-shadow: 0 0 0 0.2rem rgba(214, 36, 110, 0.25);
+  box-shadow: 3px 3px 0 var(--todo-pink);
 }
 
-/* Modal windows shown by Angular (no Bootstrap JavaScript) */
+.form-error {
+  color: #c4001d;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+/* ===== Modal windows (Angular-driven, no Bootstrap JS) ===== */
 .todo-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -35,28 +95,83 @@ body {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 8vh;
-  background: rgba(0, 0, 0, 0.25);
+  padding: 10vh 0.75rem 1rem;
+  background: rgba(26, 26, 26, 0.45);
+  backdrop-filter: blur(1px);
+  animation: fade-in 0.15s ease-out;
 }
 
 .todo-modal {
-  width: min(92vw, 440px);
-  background: var(--todo-modal);
-  border-radius: 0.4rem;
-  box-shadow: 5px 5px 10px 2px rgba(0, 0, 0, 0.5);
-  padding: 1rem 1.25rem 1.25rem;
+  position: relative;
+  width: min(100%, 460px);
+  background-color: var(--todo-modal);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1.2px, transparent 1.6px);
+  background-size: 10px 10px;
+  border: var(--ink-border);
+  border-radius: 0.9rem;
+  box-shadow: 8px 8px 0 var(--ink);
+  padding: 1rem 1.15rem 1.25rem;
+  animation: panel-pop 0.22s cubic-bezier(0.2, 1.6, 0.4, 1);
 }
 
 .todo-modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 0.5rem;
-  margin-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  margin-bottom: 0.9rem;
 }
 
+/* Title in a pink comic caption box */
 .todo-modal-header h2 {
-  font-size: 1.2rem;
   margin: 0;
+  font-size: 1.6rem;
+  color: var(--paper);
+  background: var(--todo-pink);
+  border: var(--ink-border);
+  padding: 0.05rem 0.7rem;
+  transform: rotate(-2deg);
+  box-shadow: 3px 3px 0 var(--ink);
+  -webkit-text-stroke: 0.6px var(--ink);
+}
+
+.comic-close {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  border: var(--ink-border);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.comic-close:hover {
+  background: var(--todo-pink-soft);
+}
+
+@keyframes panel-pop {
+  from {
+    transform: scale(0.6) rotate(-3deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

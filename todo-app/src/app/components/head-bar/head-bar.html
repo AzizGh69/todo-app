@@ -1,14 +1,57 @@
-<header class="head-bar">
-  <div class="head-bar-inner">
-    <h1>My Todo List</h1>
-    <nav>
-      <a class="btn btn-dark btn-sm" routerLink="/todos">Todos</a>
-      <a class="btn btn-dark btn-sm" routerLink="/todos/new">New</a>
-      @if (isLoggedIn()) {
-        <button type="button" class="btn btn-dark btn-sm" (click)="signOut()">Sign out</button>
-      } @else {
-        <a class="btn btn-dark btn-sm" routerLink="/login">Sign in</a>
-      }
+<header class="top-bar">
+  <div class="slot slot-left">
+    <nav class="main-nav" aria-label="Main">
+      <a class="nav-item btn btn-dark" routerLink="/todos" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <fa-icon [icon]="faListCheck" />
+        <span>Todos</span>
+      </a>
+      <a class="nav-new btn btn-dark" routerLink="/todos/new" aria-label="New" title="New">
+        <fa-icon [icon]="faPlus" />
+      </a>
+      <button
+        type="button"
+        class="nav-item btn btn-dark"
+        [attr.aria-label]="muted() ? 'Turn sound on' : 'Turn sound off'"
+        [title]="muted() ? 'Turn sound on' : 'Turn sound off'"
+        (click)="toggleSound()"
+      >
+        <fa-icon [icon]="muted() ? faVolumeXmark : faVolumeHigh" />
+        <span>{{ muted() ? 'Muted' : 'Sound' }}</span>
+      </button>
     </nav>
+  </div>
+
+  <h1 class="logo">
+    <fa-icon class="star" [icon]="faStar" aria-hidden="true" />
+    <span>My Todo List</span>
+    <fa-icon class="star" [icon]="faStar" aria-hidden="true" />
+  </h1>
+
+  <div class="slot slot-right">
+    <div class="profile">
+      <button
+        type="button"
+        class="profile-button"
+        aria-label="Profile"
+        title="Profile"
+        aria-haspopup="menu"
+        [attr.aria-expanded]="menuOpen()"
+        (click)="toggleMenu()"
+      >
+        <fa-icon [icon]="faCircleUser" />
+      </button>
+
+      @if (menuOpen()) {
+        <div class="profile-menu" role="menu">
+          @if (isLoggedIn()) {
+            <p class="who">Signed in as<br /><strong>{{ userLogin() }}</strong></p>
+            <button type="button" role="menuitem" class="btn btn-dark btn-sm w-100" (click)="signOut()">Sign out</button>
+          } @else {
+            <p class="who">Not signed in</p>
+            <a role="menuitem" class="btn btn-dark btn-sm w-100" routerLink="/login" (click)="menuOpen.set(false)">Sign in</a>
+          }
+        </div>
+      }
+    </div>
   </div>
 </header>

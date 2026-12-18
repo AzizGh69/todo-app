@@ -37,16 +37,28 @@ describe('TodoList', () => {
   const rows = () => Array.from(element.querySelectorAll<HTMLElement>('.todo-row'));
 
   it('shows one row per todo with the details, update and delete icons (Figure 2)', () => {
-    expect(rows().map((r) => r.querySelector('.todo-title')?.textContent?.trim())).toEqual(['IT', 'Designers']);
+    expect(rows().map((r) => r.querySelector('.name')?.textContent?.trim())).toEqual(['IT', 'Designers']);
     const icons = Array.from(rows()[0].querySelectorAll('.actions svg')).map((svg) => svg.getAttribute('data-icon'));
     expect(icons).toEqual(['list', 'pen-to-square', 'trash']);
   });
 
-  it('shows a green check for a done todo and a red X otherwise', () => {
-    expect(rows()[0].querySelector('.status')?.classList).toContain('text-success');
+  it('shows a green check badge for a done todo and a red X otherwise', () => {
+    expect(rows()[0].querySelector('.status')?.classList).toContain('done');
     expect(rows()[0].querySelector('.status svg')?.getAttribute('data-icon')).toBe('check');
-    expect(rows()[1].querySelector('.status')?.classList).toContain('text-danger');
+    expect(rows()[1].querySelector('.status')?.classList).not.toContain('done');
     expect(rows()[1].querySelector('.status svg')?.getAttribute('data-icon')).toBe('x');
+  });
+
+  it('clicking the badge ticks the todo as done', async () => {
+    (rows()[1].querySelector('.status') as HTMLButtonElement).click();
+
+    const req = http.expectOne('/api/todos/2');
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.body.done).toBe(true);
+    req.flush({ ...todos[1], done: true });
+    await fixture.whenStable();
+
+    expect(rows()[1].querySelector('.status')?.classList).toContain('done');
   });
 
   it('the details icon opens todo-detail with the selected todo', async () => {
@@ -126,6 +138,6 @@ describe('TodoList (directive and pipe)', () => {
     expect(rows[1].classList).not.toContain('due-soon');
 
     rows[1].dispatchEvent(new MouseEvent('mouseenter'));
-    expect(rows[1].style.boxShadow).toContain('5px 5px 10px 2px');
+    expect(rows[1].style.boxShadow).toContain('6px 6px');
   });
 });

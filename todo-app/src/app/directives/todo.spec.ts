@@ -21,9 +21,9 @@ describe('TodoDirective', () => {
     expect(div.style.boxShadow).toBe('');
   });
 
-  it('adds the shadow on mouseenter and removes it on mouseleave', () => {
+  it('adds the ink shadow on mouseenter and removes it on mouseleave', () => {
     div.dispatchEvent(new MouseEvent('mouseenter'));
-    expect(div.style.boxShadow).toContain('5px 5px 10px 2px');
+    expect(div.style.boxShadow).toContain('6px 6px');
 
     div.dispatchEvent(new MouseEvent('mouseleave'));
     expect(div.style.boxShadow).toBe('');

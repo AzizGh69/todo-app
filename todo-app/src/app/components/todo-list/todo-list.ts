@@ -33,6 +33,9 @@ export class TodoList implements OnInit {
   loading = signal(true);
   error = signal('');
 
+  /** ids of the todos being saved by the done toggle. */
+  saving = signal(new Set<number>());
+
   /** Todo shown in the todo-detail modal. */
   selectedTodo = signal<Todo | null>(null);
   /** Todo edited in the update-todo modal. */
@@ -56,6 +59,32 @@ export class TodoList implements OnInit {
         this.loading.set(false);
       },
     });
+  }
+
+  /** Status badge: ticks / unticks a todo directly from the list. */
+  toggleDone(todo: Todo): void {
+    this.saving.update((ids) => new Set(ids).add(todo.id));
+    const done = () =>
+      this.saving.update((ids) => {
+        const next = new Set(ids);
+        next.delete(todo.id);
+        return next;
+      });
+    this.todoService.updateTodo({ ...todo, done: !todo.done }).subscribe({
+      next: (saved) => {
+        done();
+        this.onTodoSaved(saved);
+      },
+      error: () => {
+        done();
+        this.error.set(`Could not update "${todo.name}".`);
+      },
+    });
+  }
+
+  /** End date already passed (shown as "Late!" instead of "Due soon"). */
+  isLate(todo: Todo): boolean {
+    return new Date(todo.end_date).getTime() < Date.now();
   }
 
   /** faList icon: opens the details modal of a todo. */
