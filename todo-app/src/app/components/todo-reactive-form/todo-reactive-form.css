@@ -29,3 +29,52 @@
   font-size: 0.95rem;
   text-align: center;
 }
+
+/* "or" separator */
+.or {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.1rem 0 0.9rem;
+  font-family: var(--comic-font);
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.or::before,
+.or::after {
+  content: '';
+  flex: 1;
+  border-top: 2px dashed var(--ink);
+}
+
+/* "Visit as guest": white comic button with a pink shadow */
+.guest-button {
+  font-family: var(--comic-font);
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 1.2rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--ink-border);
+  border-radius: 0.4rem;
+  box-shadow: 3px 3px 0 var(--todo-pink);
+  transition: transform 0.08s ease;
+}
+
+.guest-button:hover,
+.guest-button:focus-visible {
+  background: var(--todo-pink-soft);
+  transform: translate(-1px, -1px);
+}
+
+.guest-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--todo-pink);
+}
+
+.guest-hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  color: #555;
+}

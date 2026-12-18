@@ -77,4 +77,19 @@ describe('TodoReactiveForm', () => {
     expect(element.querySelector('[role="alert"]')?.textContent).toContain('Incorrect login or password.');
     expect(localStorage.getItem('token')).toBeNull();
   });
+
+  it('"Visit as guest" signs in without a password and opens the list', async () => {
+    const router = TestBed.inject(Router);
+    const guest = Array.from(element.querySelectorAll<HTMLButtonElement>('button')).find(
+      (b) => b.textContent?.trim() === 'Visit as guest',
+    );
+    expect(guest).toBeTruthy();
+    guest!.click();
+
+    http.expectOne('/api/login/guest').flush({ id: 2, login: 'guest@todo.app', token: 'guest7f3a9c' });
+    await fixture.whenStable();
+
+    expect(localStorage.getItem('token')).toBe('guest7f3a9c');
+    expect(router.url).toBe('/todos');
+  });
 });
