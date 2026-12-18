@@ -40,8 +40,8 @@ describe('TodoDetail', () => {
     expect(element.querySelector('.description')?.textContent).toContain('update the IT team');
   });
 
-  it('shows a red check when the todo is not done', () => {
-    expect(element.querySelector('.done-toggle fa-icon')?.classList).toContain('text-danger');
+  it('shows the check in red (not done style) when the todo is not done', () => {
+    expect(element.querySelector('.done-toggle')?.classList).not.toContain('done');
   });
 
   it('clicking the check saves done = true and emits the saved todo', () => {
@@ -60,7 +60,7 @@ describe('TodoDetail', () => {
   it('closes with the close button', () => {
     let closed = false;
     fixture.componentInstance.closed.subscribe(() => (closed = true));
-    (element.querySelector('.btn-close') as HTMLButtonElement).click();
+    (element.querySelector('.comic-close') as HTMLButtonElement).click();
     expect(closed).toBe(true);
   });
 });

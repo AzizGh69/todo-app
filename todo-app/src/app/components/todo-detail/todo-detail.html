@@ -8,7 +8,7 @@
   >
     <div class="todo-modal-header">
       <h2 id="todo-detail-title">Task details</h2>
-      <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+      <button type="button" class="comic-close" aria-label="Close" title="Close" (click)="closed.emit()">&#x2715;</button>
     </div>
 
     <p class="status">
@@ -17,13 +17,14 @@
       <button
         type="button"
         class="done-toggle"
+        [class.done]="todo().done"
         [disabled]="saving()"
         [attr.aria-pressed]="todo().done"
         [attr.aria-label]="todo().done ? 'Mark as not done' : 'Mark as done'"
         [title]="todo().done ? 'Mark as not done' : 'Mark as done'"
         (click)="toggleDone()"
       >
-        <fa-icon [icon]="faCheck" [class.text-success]="todo().done" [class.text-danger]="!todo().done" />
+        <fa-icon [icon]="faCheck" />
       </button>
     </p>
     <p class="date">{{ todo().end_date | date: 'fullDate' }}</p>

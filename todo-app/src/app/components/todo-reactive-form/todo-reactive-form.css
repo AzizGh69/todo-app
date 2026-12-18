@@ -1,18 +1,31 @@
 .login-box {
+  position: relative;
   max-width: 440px;
-  margin: 2rem auto;
-  padding: 1.5rem 1.25rem;
-  border: 1px solid #333;
-  border-radius: 0.4rem;
+  margin: 2.5rem auto;
+  padding: 2rem 1.25rem 1.5rem;
+  background-color: var(--paper);
+  border: var(--ink-border);
+  border-radius: 0.9rem;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+/* pink caption box on the panel border */
+.login-title {
+  position: absolute;
+  top: -1.2rem;
+  left: 1rem;
+  margin: 0;
+  font-size: 1.6rem;
+  color: var(--paper);
+  background: var(--todo-pink);
+  border: var(--ink-border);
+  padding: 0 0.7rem;
+  transform: rotate(-3deg);
+  box-shadow: 3px 3px 0 var(--ink);
+  -webkit-text-stroke: 0.6px var(--ink);
 }
 
 .signed-in {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   text-align: center;
-}
-
-.form-error {
-  color: #b00020;
-  font-size: 0.8rem;
-  margin-top: 0.2rem;
 }
