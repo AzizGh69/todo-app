@@ -47,6 +47,17 @@ describe('AuthorizationService', () => {
     expect(service.isLoggedIn()).toBe(false);
   });
 
+  it('loginAsGuest posts to /api/login/guest and saves the guest token', () => {
+    service.loginAsGuest().subscribe();
+
+    const req = http.expectOne('/api/login/guest');
+    expect(req.request.method).toBe('POST');
+    req.flush({ id: 2, login: 'guest@todo.app', token: 'guest7f3a9c' });
+
+    expect(localStorage.getItem('token')).toBe('guest7f3a9c');
+    expect(service.userLogin()).toBe('guest@todo.app');
+  });
+
   it('logout removes the token from localStorage', () => {
     service.login('mail@gmail.com', 'bingo').subscribe();
     http.expectOne('/api/login').flush({ id: 1, login: 'mail@gmail.com', token: 'ffo33dde' });

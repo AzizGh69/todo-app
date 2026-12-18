@@ -48,4 +48,10 @@
       <button type="submit" class="btn btn-dark btn-sm px-4" [disabled]="sending()">Login</button>
     </div>
   </form>
+
+  <div class="or" aria-hidden="true"><span>or</span></div>
+  <div class="text-center">
+    <button type="button" class="guest-button" [disabled]="sending()" (click)="visitAsGuest()">Visit as guest</button>
+    <p class="guest-hint">Quick access, no account needed</p>
+  </div>
 </section>

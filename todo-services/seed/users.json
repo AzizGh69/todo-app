@@ -4,5 +4,11 @@
     "login": "mail@gmail.com",
     "password": "bingo",
     "token": "ffo33dde"
+  },
+  {
+    "id": 2,
+    "login": "guest@todo.app",
+    "password": "guest-no-password-login",
+    "token": "guest7f3a9c"
   }
 ]

@@ -27,6 +27,22 @@ export class TodoReactiveForm {
   sending = signal(false);
   error = signal('');
 
+  /** "Visit as guest": signs in without a login or password. */
+  visitAsGuest(): void {
+    this.sending.set(true);
+    this.error.set('');
+    this.auth.loginAsGuest().subscribe({
+      next: () => {
+        this.sending.set(false);
+        this.router.navigateByUrl(this.returnUrl() || '/todos');
+      },
+      error: () => {
+        this.sending.set(false);
+        this.error.set('Guest access is not available right now.');
+      },
+    });
+  }
+
   onSubmit(): void {
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();

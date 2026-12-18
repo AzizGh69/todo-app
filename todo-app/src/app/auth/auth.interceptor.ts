@@ -9,7 +9,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(AuthorizationService);
   const router = inject(Router);
   const token = auth.getToken();
-  const isLogin = req.url.endsWith('/api/login');
+  const isLogin = req.url.startsWith('/api/login');
 
   const request =
     token && req.url.startsWith('/api/') && !isLogin
