@@ -42,6 +42,17 @@ router.post('/login', async (req, res) => {
   res.json(user); // toJSON removes the password
 });
 
+// POST /api/login/guest  ->  the guest account, for a quick visit without a password
+const GUEST_LOGIN = 'guest@todo.app';
+
+router.post('/login/guest', async (req, res) => {
+  const guest = await User.findOne({ login: GUEST_LOGIN });
+  if (!guest) {
+    return res.status(503).json({ message: 'Guest access is not available (run npm run seed)' });
+  }
+  res.json(guest);
+});
+
 // Every /api/todos route needs the header  Authorization: Bearer <token>
 async function requireToken(req, res, next) {
   const [scheme, token] = (req.headers.authorization ?? '').split(' ');
